@@ -253,7 +253,7 @@ function props(){const l=cur_(),p=$('#props');
   if(l.type==='camera')h+='<p class="hint">Live webcam reaction layer. Drag it on the preview, resize with the corner handle, and set its timeline start and length below.</p>';
   if(l.type==='viz')h+=R('Colour','color','color')+S('Style','style',['bars','mirror','wave','circle','dots','area']);
   h+=R('Opacity','op','range','min="0" max="1" step=".05"')+R('Rotate','rot','range','min="-180" max="180"')+R('Start (s)','start','number','step=".1" min="0"')+R('Length (s)','dur','number','step=".1" min=".2"')+'<div class="btns"><button data-a="cx">Center X</button><button data-a="cy">Center Y</button><button data-a="fitc">Fit</button><button data-a="hide">'+(l.hidden?'Show':'Hide')+'</button><button data-a="lock">'+(l.locked?'Unlock':'Lock')+'</button><button data-a="dup">Duplicate</button><button data-a="up">Forward</button><button data-a="down">Back</button><button data-a="del">Delete</button></div>'}
- else if(ptab==='Animation')h+=S('In animation','anim',ANIMS)+R('Fade (s)','fade','number','step=".1" min="0"')+R('Slow zoom','kb','range','min="-.5" max=".5" step=".05"')+R('Beat pulse','pulse','range','min="0" max=".3" step=".01"');
+ else if(ptab==='Animation')h+=S('In animation','anim',ANIMS)+R('Fade in/out (s) — 0 = off','fade','number','step=".1" min="0"')+R('Slow zoom','kb','range','min="-.5" max=".5" step=".05"')+R('Beat pulse','pulse','range','min="0" max=".3" step=".01"');
  else h+=S('Filter','filter',Object.keys(F))+R('Brightness','br','range','min="0" max="2" step=".05"')+R('Contrast','co','range','min="0" max="2" step=".05"')+R('Saturation','sa','range','min="0" max="2" step=".05"');
  p.innerHTML=`<div class="ph">Details · ${esc(l.name)}</div><div class="ptabs">${['Basic','Animation','Adjust'].map(x=>`<button data-pt="${x}" class="${x===ptab?'on':''}">${x}</button>`).join('')}</div><div class="pb">${h}</div>`}
 function refresh(){tl();props();renderTplEditor();$('#empty').style.display=layers.length||aud.src?'none':'flex'}
@@ -868,7 +868,7 @@ function renderTplEditor(){
    const target=layers.find(x=>x.id===id);if(!target)return;
    const ty=f.type.split('/')[0],srcUrl=url(f);
    if(ty==='image'){const im=await loadImg(f),k=Math.min(target.w/im.naturalWidth,target.h/im.naturalHeight);Object.assign(target,{type:'image',el:im,w:im.naturalWidth*k,h:im.naturalHeight*k,name:f.name});mediaPool.push({ty,src:srcUrl,name:f.name,el:im})}
-   else if(ty==='video'){const v=await loadVid(f);audio();if(!vidSources.has(v)){actx.createMediaElementSource(v).connect(an);vidSources.add(v)}const k=Math.min(target.w/v.videoWidth,target.h/v.videoHeight);Object.assign(target,{type:'video',el:v,w:v.videoWidth*k,h:v.videoHeight*k,trim:0,name:f.name});mediaPool.push({ty,src:srcUrl,name:f.name,el:v})}
+   else if(ty==='video'){const v=await loadVid(f);audio();if(!vidSources.has(v)){actx.createMediaElementSource(v).connect(an);vidSources.add(v)}const k=Math.min(target.w/v.videoWidth,target.h/v.videoHeight);Object.assign(target,{type:'video',el:v,w:v.videoWidth*k,h:v.videoHeight*k,trim:0,fade:0,name:f.name});mediaPool.push({ty,src:srcUrl,name:f.name,el:v})}
    renderPool();commit();refresh();note('Replaced slot with '+f.name);
   };
   fi.click();
